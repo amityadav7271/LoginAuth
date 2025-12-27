@@ -6,6 +6,7 @@ interface LoginCredentials {
   password: string;
 }
 
+
 interface LoginResponse {
   user: {
     id: string;

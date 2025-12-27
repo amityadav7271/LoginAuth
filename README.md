@@ -1,97 +1,221 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# LoginAuthApp - React Native Events App
 
-# Getting Started
+A production-ready React Native application built with TypeScript, Redux Toolkit, and React Navigation. The app features user authentication, event listing, and favorites management with a clean, scalable architecture.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- 🔐 **User Authentication** - Login with email/password
+- 📅 **Events Listing** - Browse available events with pull-to-refresh
+- ❤️ **Favorites Management** - Add/remove events from favorites with heart icon toggle
+- 🎨 **Modern UI** - Clean design with proper spacing, typography, and colors
+- 📱 **Cross-Platform** - Runs on both Android and iOS
+- 🔄 **State Management** - Redux Toolkit for predictable state management
+- 🌐 **API Integration** - Axios with interceptors and error handling
+- 🧭 **Navigation** - React Navigation with Auth and App stacks
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** 0.83.1
+- **TypeScript** - Type-safe development
+- **Redux Toolkit** - State management
+- **React Navigation** - Navigation solution
+- **Axios** - HTTP client
+- **React Hooks** - Functional components only
 
-```sh
-# Using npm
-npm start
+## Project Structure
 
-# OR using Yarn
-yarn start
+```
+src/
+├── api/
+│   ├── axios.ts              # Axios configuration with interceptors
+│   └── services/
+│       ├── authService.ts    # Authentication API calls
+│       └── eventsService.ts  # Events API calls
+├── components/
+│   ├── Button.tsx           # Reusable button component
+│   ├── Input.tsx            # Reusable input component
+│   └── EventCard.tsx        # Event card with favorite toggle
+├── navigation/
+│   ├── AuthStack.tsx        # Authentication navigation
+│   ├── AppStack.tsx         # Main app navigation
+│   └── RootNavigator.tsx    # Root navigation container
+├── redux/
+│   ├── store.ts             # Redux store configuration
+│   └── slices/
+│       ├── authSlice.ts     # Authentication state
+│       ├── eventsSlice.ts   # Events state
+│       └── favoritesSlice.ts # Favorites state
+├── screens/
+│   ├── LoginScreen.tsx      # Login screen
+│   ├── EventsListScreen.tsx # Events listing screen
+│   └── FavoritesScreen.tsx  # Favorites screen
+├── utils/
+│   ├── constants.ts         # App constants (colors, typography, etc.)
+│   └── helpers.ts           # Utility functions
+└── assets/                  # Images and other assets
 ```
 
-## Step 2: Build and run your app
+## Setup Instructions
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Prerequisites
 
-### Android
+- Node.js >= 20
+- React Native CLI
+- Android Studio (for Android development)
+- Xcode (for iOS development)
 
-```sh
-# Using npm
+### Installation
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **iOS Setup**
+   ```bash
+   bundle install
+   bundle exec pod install
+   ```
+
+3. **Configure API Base URL**
+   
+   Update the API base URL in `src/api/axios.ts`:
+   ```typescript
+   const BASE_URL = 'https://your-api-url.com'; // Replace with your actual API URL
+   ```
+
+### Running the App
+
+#### Android
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### iOS
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+#### Start Metro Bundler
+```bash
+npm start
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## API Integration
 
-## Step 3: Modify your app
+The app is configured to work with REST APIs. Update the following files with your actual API endpoints:
 
-Now that you have successfully run the app, let's make changes!
+### Authentication API
+- **Endpoint**: `POST /auth/login`
+- **Request**: `{ email: string, password: string }`
+- **Response**: `{ user: User, token: string }`
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Events API
+- **Endpoint**: `GET /events`
+- **Response**: `Event[]`
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### API Configuration
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+1. Update `src/api/axios.ts` with your base URL
+2. Modify API service files in `src/api/services/` to match your API structure
+3. Update TypeScript interfaces to match your API responses
 
-## Congratulations! :tada:
+## State Management
 
-You've successfully run and modified your React Native App. :partying_face:
+The app uses Redux Toolkit with the following slices:
 
-### Now what?
+- **authSlice**: User authentication state
+- **eventsSlice**: Events data and loading states
+- **favoritesSlice**: User's favorite events
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## Key Features Implementation
 
-# Troubleshooting
+### Authentication Flow
+- Login form with validation
+- Token storage in memory
+- Automatic navigation after successful login
+- Global error handling
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Events Management
+- FlatList with performance optimizations
+- Pull-to-refresh functionality
+- Loading and error states
+- Heart icon toggle for favorites
 
-# Learn More
+### Favorites System
+- Redux-based state management
+- Persistent favorites across app sessions
+- Toggle functionality with visual feedback
 
-To learn more about React Native, take a look at the following resources:
+## Performance Optimizations
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **FlatList** with `removeClippedSubviews`, `maxToRenderPerBatch`, and `windowSize`
+- **useMemo** and **useCallback** for preventing unnecessary re-renders
+- **Key extraction** for efficient list rendering
+- **Lazy loading** of screens
+
+## Development Guidelines
+
+### Code Style
+- Use functional components with React Hooks
+- Follow TypeScript best practices
+- Use proper prop types and interfaces
+- Implement proper error handling
+
+### Component Structure
+- Keep components small and focused
+- Use composition over inheritance
+- Implement proper prop validation
+- Follow consistent naming conventions
+
+## Testing
+
+```bash
+npm test
+```
+
+## Linting
+
+```bash
+npm run lint
+```
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Metro bundler issues**
+   ```bash
+   npx react-native start --reset-cache
+   ```
+
+2. **Android build issues**
+   ```bash
+   cd android && ./gradlew clean && cd ..
+   ```
+
+3. **iOS build issues**
+   ```bash
+   bundle exec pod install
+   ```
+
+4. **API connection issues**
+   - Verify the API base URL in `src/api/axios.ts`
+   - Check network connectivity
+   - Verify API endpoints are accessible
+
+## Contributing
+
+1. Follow the existing code style and structure
+2. Add proper TypeScript types
+3. Include error handling
+4. Test on both platforms
+5. Update documentation as needed
+
+## License
+
+This project is private and proprietary.
+
+---
+
+**Note**: This app is production-ready but requires proper API endpoints to be configured. Update the API configuration files with your actual backend URLs and authentication flow.

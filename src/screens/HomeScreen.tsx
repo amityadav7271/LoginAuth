@@ -4,13 +4,12 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
-  SafeAreaView,
 } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../redux/store';
 import EventCard from '../components/EventCard';
 import { mockEvents } from '../utils/mockData';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface AuthState {
   user: any;
@@ -25,17 +24,14 @@ const HomeScreen: React.FC = () => {
   const userName = authState.user?.name || 'Renzo';
 
   const handleEventPress = useCallback((eventId: string) => {
-    // TODO: Navigate to event details
     console.log('Event pressed:', eventId);
   }, []);
 
   const handleShareEvent = useCallback((eventId: string) => {
-    // TODO: Implement share functionality
     console.log('Share event:', eventId);
   }, []);
 
   const handleFavoriteToggle = useCallback((eventId: string) => {
-    // TODO: Implement favorite toggle
     console.log('Toggle favorite:', eventId);
   }, []);
 
@@ -46,13 +42,11 @@ const HomeScreen: React.FC = () => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Welcome Header */}
         <View style={styles.header}>
           <Text style={styles.welcomeText}>Hello {userName}!</Text>
           <Text style={styles.subtitleText}>Are you ready to dance?</Text>
         </View>
 
-        {/* Events List */}
         <View style={styles.eventsContainer}>
           {mockEvents.map((event) => (
             <EventCard

@@ -15,7 +15,6 @@ import { useAuthForm } from '../hooks/useFormHandler';
 import Input from '../components/Input';
 import Button from '../components/Button';
 
-// Constants for better maintainability
 const INITIAL_VALUES: LoginFormValues = {
   email: '',
   password: '',
@@ -30,28 +29,23 @@ const SOCIAL_PROVIDERS = [
 const LoginScreen: React.FC = () => {
   const { handleLogin, clearAuthError, isLoading, error } = useAuthForm();
 
-  // Clear errors when component mounts
   useEffect(() => {
     clearAuthError();
   }, [clearAuthError]);
 
   const handleSocialLogin = useCallback((provider: string) => {
-    // TODO: Implement social login
     console.log(`Login with ${provider}`);
   }, []);
 
   const handleSignUp = useCallback(() => {
-    // TODO: Navigate to sign up screen
     console.log('Navigate to sign up');
   }, []);
 
   const handleGuestLogin = useCallback(() => {
-    // TODO: Implement guest login
     console.log('Enter as guest');
   }, []);
 
   const handleForgotPassword = useCallback(() => {
-    // TODO: Navigate to forgot password screen
     console.log('Forgot password');
   }, []);
 
@@ -59,7 +53,6 @@ const LoginScreen: React.FC = () => {
     <View style={styles.headerSection}>
       <Text style={styles.brandTitle}>Plie</Text>
       
-      {/* Placeholder Image */}
       <View style={styles.imagePlaceholder}>
         <View style={styles.imageIcon}>
           <View style={styles.mountainIcon}>
@@ -156,7 +149,6 @@ const LoginScreen: React.FC = () => {
           >
             {renderHeader()}
 
-            {/* Form Section with White Background */}
             <View style={styles.formSection}>
               <View style={styles.formContainer}>
                 <Formik
@@ -181,8 +173,6 @@ const LoginScreen: React.FC = () => {
                         >
                           <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
                         </TouchableOpacity>
-
-                        {/* Global error from Redux */}
                         {error && (
                           <Text style={styles.errorText}>{error}</Text>
                         )}
@@ -205,18 +195,12 @@ const LoginScreen: React.FC = () => {
                             <Text style={styles.signUpLink}>Sign Up Here</Text>
                           </TouchableOpacity>
                         </View>
-
-                        {/* Divider */}
                         <View style={styles.dividerContainer}>
                           <View style={styles.dividerLine} />
                           <Text style={styles.dividerText}>or Sign In with:</Text>
                           <View style={styles.dividerLine} />
                         </View>
-
-                        {/* Social Login Buttons */}
                         {renderSocialButtons()}
-
-                        {/* Guest Login */}
                         <TouchableOpacity 
                           style={styles.guestContainer}
                           onPress={handleGuestLogin}
@@ -249,8 +233,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
   },
-  
-  // Header Section (Gray Background)
   headerSection: {
     backgroundColor: '#E5E5E5',
     paddingTop: 40,
@@ -314,8 +296,6 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     backgroundColor: '#666666',
   },
-
-  // Form Section (White Background)
   formSection: {
     backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 20,
@@ -328,8 +308,6 @@ const styles = StyleSheet.create({
   formContainer: {
     paddingHorizontal: 24,
   },
-  
-  // Input Styling
   inputGroup: {
     marginBottom: 16,
   },
@@ -351,10 +329,8 @@ const styles = StyleSheet.create({
     color: '#333333',
     borderWidth: 0,
     height: 48,
-    paddingRight: 50, // Make room for password toggle
+    paddingRight: 50,
   },
-
-  // Forgot Password
   forgotPasswordContainer: {
     alignSelf: 'flex-end',
     marginBottom: 24,
@@ -365,8 +341,6 @@ const styles = StyleSheet.create({
     color: '#999999',
     fontWeight: '400',
   },
-
-  // Sign In Button
   signInButton: {
     backgroundColor: '#4CAF50',
     borderRadius: 25,
@@ -383,7 +357,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 
-  // Sign Up Link
   signUpContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -401,7 +374,6 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
 
-  // Divider
   dividerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -417,8 +389,6 @@ const styles = StyleSheet.create({
     color: '#666666',
     marginHorizontal: 16,
   },
-
-  // Social Buttons
   socialButtonsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -440,8 +410,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
   },
-
-  // Guest Login
   guestContainer: {
     alignItems: 'center',
   },
@@ -455,8 +423,6 @@ const styles = StyleSheet.create({
     height: 2,
     backgroundColor: '#000000',
   },
-
-  // Error Text
   errorText: {
     fontSize: 14,
     color: '#FF3B30',

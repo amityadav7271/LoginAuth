@@ -3,13 +3,13 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   FlatList,
 } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../redux/store';
 import { Event } from '../redux/slices/favoritesSlice';
 import EventCard from '../components/EventCard';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const FavoritesScreen: React.FC = () => {
   const favoriteEvents = useSelector((state: RootState) => state.favorites.favoriteEvents);
@@ -18,7 +18,6 @@ const FavoritesScreen: React.FC = () => {
     <EventCard
       event={item}
       onPress={() => {
-        // Handle event press - could navigate to event details
         console.log('Favorite event pressed:', item.title);
       }}
     />

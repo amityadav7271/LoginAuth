@@ -57,7 +57,6 @@ const Input: React.FC<InputProps> = ({
     }
   }, [props.onChangeText]);
 
-  // Check if custom style is provided to override default container styling
   const hasCustomStyle = !!style;
   const showError = touched && error;
 

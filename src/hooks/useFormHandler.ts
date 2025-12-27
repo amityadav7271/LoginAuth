@@ -23,18 +23,12 @@ export const useAuthForm = () => {
       { setSubmitting, setFieldError }: FormikHelpers<LoginFormValues>
     ) => {
       try {
-        // Clear any previous errors
         dispatch(clearError());
-        
-        // Attempt login
         await dispatch(loginUser({
           email: values.email.toLowerCase().trim(),
           password: values.password,
         })).unwrap();
-        
-        // Success - navigation will be handled by the navigation container
       } catch (error: any) {
-        // Handle specific error types
         if (error?.message?.includes('email')) {
           setFieldError('email', 'Invalid email address');
         } else if (error?.message?.includes('password')) {
@@ -43,7 +37,6 @@ export const useAuthForm = () => {
           setFieldError('email', 'Invalid email or password');
           setFieldError('password', 'Invalid email or password');
         }
-        // Generic errors will be handled by Redux state
       } finally {
         setSubmitting(false);
       }
